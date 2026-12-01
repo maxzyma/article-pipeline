@@ -61,7 +61,8 @@ def render_inlines(nodes: tuple[InlineNode, ...]) -> str:
                     and following.text.startswith("-")
                     else ""
                 )
-                rendered.append(f"${re.sub(r'\s+', ' ', child_text.strip())}${suffix}")
+                math = re.sub(r"\s+", " ", child_text.strip())
+                rendered.append(f"${math}${suffix}")
         elif node.type == "link":
             label = "".join(plain_text(child) for child in node.children) or node.text
             url = node.attrs.get("url", "")
